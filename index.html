@@ -322,7 +322,7 @@
       const now = new Date();
       const left = tasks.filter((t) => !t.done).length;
       const doneCount = tasks.filter((t) => t.done).length;
-      countText.textContent = ${left} tasks left · ${doneCount} done;
+      countText.textContent = `${left} tasks left · ${doneCount} done`;
 
       const visible = tasks.filter((t) => {
         if (filterMode === "active") return !t.done;
@@ -418,7 +418,7 @@
         if (!t.done && t.reminder && !t.notified && new Date(t.reminder) <= now) {
           t.notified = true;
           changed = true;
-          bannerMsg.textContent = Reminder: ${t.text};
+          bannerMsg.textContent = `Reminder: ${t.text}`;
           banner.style.display = "flex";
           if ("Notification" in window && Notification.permission === "granted") {
             new Notification("Daylist Reminder", { body: t.text });

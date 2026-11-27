@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daylist</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --badge-bg: #ecfdf5;
+      --badge-text: #047857;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --badge-bg: #064e3b;
+        --badge-text: #6ee7b7;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+    }
+    .container { width: 100%; max-width: 480px; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+    .notify-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .notify-btn:hover { border-color: var(--accent); }
+    .date-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .input-row { display: flex; gap: 0.5rem; }
+    input[type="text"], input[type="datetime-local"] {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"] { flex: 1; }
+    input[type="datetime-local"] { font-size: 0.82rem; color: var(--muted); flex: 1; }
+    input:focus { border-color: var(--accent); }
+    .add-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-btn:hover { background: var(--accent-hover); }
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .list-header span { color: var(--muted); }
+    .task-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .task-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .task-item.due { border-color: var(--danger); }
+    .task-left { display: flex; align-items: center; gap: 0.75rem; flex: 1; }
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .task-item.completed .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .task-content { display: flex; flex-direction: column; gap: 0.25rem; }
+    .task-text { font-size: 0.95rem; }
+    .task-item.completed .task-text { text-decoration: line-through; color: var(--muted); }
+    .reminder-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+    .task-item.due .reminder-badge { background: #fee2e2; color: #b91c1c; }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+    }
+    .delete-btn:hover { color: var(--danger); }
+    .filters { display: flex; gap: 0.5rem; }
+    .filter-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .alert-banner {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="alertBanner" class="alert-banner">
+      <span id="alertText"></span>
+      <button onclick="document.getElementById('alertBanner').style.display='none'" style="background:none;border:none;font-weight:bold;cursor:pointer;">✕</button>
+    </div>
+
+    <div class="header-top">
+      <div class="brand"><div class="brand-icon">✓</div> DAYLIST</div>
+      <button class="notify-btn" id="notifyBtn" onclick="enableNotifications()">Enable Alerts</button>
+    </div>
+
+    <div class="date-label" id="todayDate"></div>
+    <h1>A little more room to think.</h1>
+    <p class="subtitle">Keep it simple. One thing at a time.</p>
+
+    <div class="input-card">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="What needs doing?" />
+        <button class="add-btn" onclick="addTask()">+ Add task</button>
+      </div>
+      <div class="input-row">
+        <input type="datetime-local" id="reminderInput" title="Optional reminder date & time" />
+      </div>
+    </div>
+
+    <div class="list-header">
+      <strong>Your tasks</strong>
+      <span id="taskCount">0 tasks left · 0 done</span>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">Done</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultTasks = [
+      { id: 1, text: "Go to the market on Monday", completed: false, reminder: null, notified: false },
+      { id: 2, text: "Buy a new book", completed: false, reminder: null, notified: false },
+      { id: 3, text: "Review project notes", completed: true, reminder: null, notified: false }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem("daylist_tasks")) || defaultTasks;
+    let currentFilter = "all";
+
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-US", {
+      weekday: "long", day: "numeric", month: "long"
+    });
+
+    function updateNotifyBtn() {
+      const btn = document.getElementById("notifyBtn");
+      if ("Notification" in window && Notification.permission === "granted") {
+        btn.textContent = "Alerts On ✓";
+      }
+    }
+    updateNotifyBtn();
+
+    function enableNotifications() {
+      if ("Notification" in window) {
+        Notification.requestPermission().then(updateNotifyBtn);
+      }
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function save() {
+      localStorage.setItem("daylist_tasks", JSON.stringify(tasks));
+      render();
+    }
+
+    function addTask() {
+      const textInput = document.getElementById("taskInput");
+      const reminderInput = document.getElementById("reminderInput");
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      tasks.unshift({
+        id: Date.now(),
+        text,
+        completed: false,
+        reminder: reminderInput.value || null,
+        notified: false
+      });
+
+      textInput.value = "";
+      reminderInput.value = "";
+      save();
+    }
+
+    document.getElementById("taskInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTask();
+    });
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      save();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      save();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById("taskList");
+      const now = new Date();
+      const left = tasks.filter(t => !t.completed).length;
+      const done = tasks.filter(t => t.completed).length;
+      document.getElementById("taskCount").textContent = ${left} tasks left · ${done} done;
+
+      const filtered = tasks.filter(t => {
+        if (currentFilter === "active") return !t.completed;
+        if (currentFilter === "done") return t.completed;
+        return true;
+      });
+
+      list.innerHTML = filtered.map(t => {
+        const isDue = !t.completed && t.reminder && new Date(t.reminder) <= now;
+        const badge = t.reminder
+          ? <span class="reminder-badge">⏰ ${new Date(t.reminder).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+          : "";
+        return `
+          <div class="task-item ${t.completed ? "completed" : ""} ${isDue ? "due" : ""}">
+            <div class="task-left">
+              <div class="checkbox" onclick="toggleTask(${t.id})">${t.completed ? "✓" : ""}</div>
+              <div class="task-content">
+                <span class="task-text">${t.text.replace(/</g, "&lt;")}</span>
+                ${badge}
+              </div>
+            </div>
+            <button class="delete-btn" onclick="deleteTask(${t.id})" title="Delete">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    setInterval(() => {
+      const now = new Date();
+      let changed = false;
+      tasks.forEach(t => {
+        if (!t.completed && t.reminder && !t.notified && new Date(t.reminder) <= now) {
+          t.notified = true;
+          changed = true;
+          playChime();
+          const banner = document.getElementById("alertBanner");
+          document.getElementById("alertText").textContent = Reminder: ${t.text};
+          banner.style.display = "flex";
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Daylist Reminder", { body: t.text });
+          }
+        }
+      });
+      if (changed) save();
+    }, 10000);
+
+    render();
+  </script>
+</body>
+</html>

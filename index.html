@@ -17,7 +17,7 @@
       --badge-bg: #ecfdf5;
       --badge-text: #047857;
     }
-    body.theme-black {
+    body.black-bg {
       --bg: #000000;
       --card: #111111;
       --text: #ffffff;
@@ -28,17 +28,16 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 2.5rem 1rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .container { width: 100%; max-width: 480px; }
-    .header-top {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -54,59 +53,54 @@
       letter-spacing: 0.08em;
       color: var(--muted);
     }
-    .brand-icon {
+    .logo {
       width: 24px;
       height: 24px;
-      background: var(--accent);
-      color: #fff;
       border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-size: 0.85rem;
     }
-    .header-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
-    .action-btn {
+    .controls { display: flex; gap: 0.4rem; }
+    .ctrl-btn {
       background: var(--card);
-      border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
+      padding: 0.35rem 0.7rem;
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .action-btn:hover { border-color: var(--accent); }
-    .date-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
-    h1 { font-size: 1.85rem; line-height: 1.2; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-    .input-card {
+    .date { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+    h1 { font-size: 1.8rem; margin-bottom: 0.35rem; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .form-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 0.75rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
     }
-    .input-row { display: flex; gap: 0.5rem; }
-    input[type="text"], input[type="datetime-local"] {
+    .row { display: flex; gap: 0.5rem; }
+    input {
       background: var(--bg);
-      border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.92rem;
       outline: none;
     }
-    input[type="text"] { flex: 1; }
-    input[type="datetime-local"] { font-size: 0.82rem; color: var(--muted); flex: 1; }
-    input:focus { border-color: var(--accent); }
-    .add-btn {
+    #taskInput { flex: 1; }
+    #reminderInput { flex: 1; font-size: 0.82rem; color: var(--muted); }
+    #addBtn {
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 0 1rem;
@@ -114,386 +108,327 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .add-btn:hover { background: var(--accent-hover); }
-    .list-header {
+    #addBtn:hover { background: var(--accent-hover); }
+    .meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 0.85rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
-    .list-header span { color: var(--muted); }
-    .task-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
-    .task-item {
+    #countText { color: var(--muted); }
+    #list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
+    .item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .task-item.due { border-color: var(--danger); }
-    .task-left { display: flex; align-items: center; gap: 0.75rem; flex: 1; }
-    .checkbox {
+    .item.due { border-color: var(--danger); }
+    .left { display: flex; align-items: center; gap: 0.75rem; flex: 1; }
+    .check {
       width: 22px;
       height: 22px;
       border-radius: 50%;
       border: 2px solid var(--border);
       background: transparent;
-      color: var(--text);
+      color: #ffffff;
       cursor: pointer;
       display: grid;
       place-items: center;
+      font-size: 0.75rem;
       flex-shrink: 0;
-      font-size: 0.75rem;
-      transition: all 0.2s ease;
     }
-    .task-item.completed .checkbox {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .task-content { display: flex; flex-direction: column; gap: 0.25rem; }
-    .task-text { font-size: 0.95rem; word-break: break-word; }
-    .task-item.completed .task-text { text-decoration: line-through; color: var(--muted); }
-    .reminder-badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 0.75rem;
+    .item.done .check { background: var(--accent); border-color: var(--accent); }
+    .text-wrap { display: flex; flex-direction: column; gap: 0.2rem; }
+    .title { font-size: 0.95rem; word-break: break-word; }
+    .item.done .title { text-decoration: line-through; color: var(--muted); }
+    .badge {
+      font-size: 0.74rem;
       background: var(--badge-bg);
       color: var(--badge-text);
       padding: 0.15rem 0.5rem;
       border-radius: 6px;
+      width: fit-content;
     }
-    .task-item.due .reminder-badge { background: #fee2e2; color: #b91c1c; }
-    .delete-btn {
+    .del {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
-      padding: 0.2rem 0.4rem;
     }
-    .delete-btn:hover { color: var(--danger); }
-    .filters { display: flex; gap: 0.5rem; }
-    .filter-btn {
+    .del:hover { color: var(--danger); }
+    .filters { display: flex; gap: 0.45rem; }
+    .fbtn {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.85rem;
       padding: 0.35rem 0.75rem;
       border-radius: 8px;
       cursor: pointer;
+      font-size: 0.85rem;
     }
-    .filter-btn.active {
+    .fbtn.active {
       background: var(--card);
       color: var(--text);
-      font-weight: 600;
       border: 1px solid var(--border);
+      font-weight: 600;
     }
-    .alert-banner {
+    #banner {
       display: none;
       background: #fef2f2;
       color: #991b1b;
       border: 1px solid #fecaca;
-      padding: 0.75rem 1rem;
       border-radius: 10px;
+      padding: 0.7rem 0.9rem;
       margin-bottom: 1rem;
-      font-size: 0.9rem;
       justify-content: space-between;
       align-items: center;
-    }
-    .banner-close {
-      background: none;
-      border: none;
-      color: inherit;
-      font-weight: bold;
-      cursor: pointer;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="alertBanner" class="alert-banner">
-      <span id="alertText"></span>
-      <button type="button" id="closeBannerBtn" class="banner-close" aria-label="Dismiss alert">✕</button>
+    <div id="banner">
+      <span id="bannerMsg"></span>
+      <button type="button" id="closeBanner" class="del" style="color:#991b1b;">✕</button>
     </div>
 
-    <div class="header-top">
-      <div class="brand"><div class="brand-icon">✓</div> DAYLIST</div>
-      <div class="header-actions">
-        <button type="button" class="action-btn" id="themeBtn">Black BG</button>
-        <button type="button" class="action-btn" id="notifyBtn">Enable Alerts</button>
+    <div class="top-bar">
+      <div class="brand"><span class="logo">✓</span> DAYLIST</div>
+      <div class="controls">
+        <button type="button" id="bgBtn" class="ctrl-btn">Black BG</button>
+        <button type="button" id="alertBtn" class="ctrl-btn">Enable Alerts</button>
       </div>
     </div>
 
-    <div class="date-label" id="todayDate"></div>
+    <div class="date" id="dateText"></div>
     <h1>A little more room to think.</h1>
-    <p class="subtitle">Keep it simple. One thing at a time.</p>
+    <p class="sub">Keep it simple. One thing at a time.</p>
 
-    <form class="input-card" id="taskForm">
-      <div class="input-row">
+    <form id="taskForm" class="form-box">
+      <div class="row">
         <input type="text" id="taskInput" placeholder="What needs doing?" autocomplete="off" />
-        <button type="submit" class="add-btn" id="addTaskBtn">+ Add task</button>
+        <button type="submit" id="addBtn">+ Add task</button>
       </div>
-      <div class="input-row">
-        <input type="datetime-local" id="reminderInput" title="Optional reminder date & time" />
+      <div class="row">
+        <input type="datetime-local" id="reminderInput" />
       </div>
     </form>
 
-    <div class="list-header">
+    <div class="meta">
       <strong>Your tasks</strong>
-      <span id="taskCount">0 tasks left · 0 done</span>
+      <span id="countText">0 tasks left · 0 done</span>
     </div>
 
-    <div class="task-list" id="taskList"></div>
+    <div id="list"></div>
 
-    <div class="filters" id="filterGroup">
-      <button type="button" class="filter-btn active" data-filter="all">All</button>
-      <button type="button" class="filter-btn" data-filter="active">Active</button>
-      <button type="button" class="filter-btn" data-filter="done">Done</button>
+    <div class="filters">
+      <button type="button" class="fbtn active" data-f="all">All</button>
+      <button type="button" class="fbtn" data-f="active">Active</button>
+      <button type="button" class="fbtn" data-f="done">Done</button>
     </div>
   </div>
 
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const STORAGE_KEY = "daylist_tasks_v2";
-      const THEME_KEY = "daylist_bg_theme";
-      const defaultTasks = [
-        { id: 1, text: "Go to the market on Monday", completed: false, reminder: null, notified: false },
-        { id: 2, text: "Buy a new book", completed: false, reminder: null, notified: false },
-        { id: 3, text: "Review project notes", completed: true, reminder: null, notified: false }
-      ];
+    const memStore = {};
+    function readStore(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function writeStore(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) { memStore[key] = val; }
+    }
 
-      let tasks = loadTasks();
-      let currentFilter = "all";
+    const starterTasks = [
+      { id: 1, text: "Go to the market on Monday", done: false, reminder: "", notified: false },
+      { id: 2, text: "Buy a new book", done: false, reminder: "", notified: false }
+    ];
 
-      const taskForm = document.getElementById("taskForm");
-      const taskInput = document.getElementById("taskInput");
-      const reminderInput = document.getElementById("reminderInput");
-      const taskList = document.getElementById("taskList");
-      const taskCount = document.getElementById("taskCount");
-      const themeBtn = document.getElementById("themeBtn");
-      const notifyBtn = document.getElementById("notifyBtn");
-      const alertBanner = document.getElementById("alertBanner");
-      const alertText = document.getElementById("alertText");
-      const closeBannerBtn = document.getElementById("closeBannerBtn");
-      const filterButtons = document.querySelectorAll(".filter-btn");
-
-      document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-        day: "numeric",
-        month: "long"
-      });
-
-      function applyTheme(mode) {
-        const isBlack = mode === "black";
-        document.body.classList.toggle("theme-black", isBlack);
-        themeBtn.textContent = isBlack ? "White BG" : "Black BG";
-        try {
-          localStorage.setItem(THEME_KEY, isBlack ? "black" : "white");
-        } catch (err) {}
+    let tasks = starterTasks.slice();
+    try {
+      const raw = readStore("daylist_items_v3");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) tasks = parsed;
       }
+    } catch (e) {}
 
-      const savedTheme = localStorage.getItem(THEME_KEY) || "white";
-      applyTheme(savedTheme);
+    let filterMode = "all";
 
-      themeBtn.addEventListener("click", () => {
-        const currentlyBlack = document.body.classList.contains("theme-black");
-        applyTheme(currentlyBlack ? "white" : "black");
-      });
+    const bgBtn = document.getElementById("bgBtn");
+    const alertBtn = document.getElementById("alertBtn");
+    const taskForm = document.getElementById("taskForm");
+    const taskInput = document.getElementById("taskInput");
+    const reminderInput = document.getElementById("reminderInput");
+    const listEl = document.getElementById("list");
+    const countText = document.getElementById("countText");
+    const banner = document.getElementById("banner");
+    const bannerMsg = document.getElementById("bannerMsg");
 
-      function loadTasks() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) return [...defaultTasks];
-          const parsed = JSON.parse(saved);
-          return Array.isArray(parsed) ? parsed : [...defaultTasks];
-        } catch (err) {
-          return [...defaultTasks];
-        }
-      }
-
-      function saveTasks() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        } catch (err) {}
-        render();
-      }
-
-      function updateNotifyBtn() {
-        if ("Notification" in window && Notification.permission === "granted") {
-          notifyBtn.textContent = "Alerts On ✓";
-        }
-      }
-
-      function playChime() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(880, ctx.currentTime);
-          osc.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.25);
-        } catch (err) {}
-      }
-
-      function addTask() {
-        const text = taskInput.value.trim();
-        if (!text) {
-          taskInput.focus();
-          return;
-        }
-
-        tasks.unshift({
-          id: Date.now(),
-          text,
-          completed: false,
-          reminder: reminderInput.value || null,
-          notified: false
-        });
-
-        taskInput.value = "";
-        reminderInput.value = "";
-        saveTasks();
-        taskInput.focus();
-      }
-
-      function toggleTask(id) {
-        tasks = tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
-        saveTasks();
-      }
-
-      function deleteTask(id) {
-        tasks = tasks.filter((t) => t.id !== id);
-        saveTasks();
-      }
-
-      function render() {
-        const now = new Date();
-        const left = tasks.filter((t) => !t.completed).length;
-        const done = tasks.filter((t) => t.completed).length;
-        taskCount.textContent = ${left} ${left === 1 ? "task" : "tasks"} left · ${done} done;
-
-        const filtered = tasks.filter((t) => {
-          if (currentFilter === "active") return !t.completed;
-          if (currentFilter === "done") return t.completed;
-          return true;
-        });
-
-        taskList.replaceChildren();
-
-        filtered.forEach((task) => {
-          const isDue = !task.completed && task.reminder && new Date(task.reminder) <= now;
-
-          const item = document.createElement("div");
-          item.className = "task-item";
-          if (task.completed) item.classList.add("completed");
-          if (isDue) item.classList.add("due");
-
-          const leftSide = document.createElement("div");
-          leftSide.className = "task-left";
-
-          const checkBtn = document.createElement("button");
-          checkBtn.type = "button";
-          checkBtn.className = "checkbox";
-          checkBtn.setAttribute("aria-label", task.completed ? "Mark incomplete" : "Mark complete");
-          checkBtn.textContent = task.completed ? "✓" : "";
-          checkBtn.addEventListener("click", () => toggleTask(task.id));
-
-          const content = document.createElement("div");
-          content.className = "task-content";
-
-          const textSpan = document.createElement("span");
-          textSpan.className = "task-text";
-          textSpan.textContent = task.text;
-          content.appendChild(textSpan);
-
-          if (task.reminder) {
-            const reminderDate = new Date(task.reminder);
-            if (!Number.isNaN(reminderDate.getTime())) {
-              const badge = document.createElement("span");
-              badge.className = "reminder-badge";
-              badge.textContent =
-                "⏰ " +
-                reminderDate.toLocaleString([], {
-                  month: "short",
-                  day: "numeric",
-                  hour: "2-digit",
-                  minute: "2-digit"
-                });
-              content.appendChild(badge);
-            }
-          }
-
-          leftSide.append(checkBtn, content);
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "delete-btn";
-          delBtn.title = "Delete task";
-          delBtn.setAttribute("aria-label", "Delete task");
-          delBtn.textContent = "✕";
-          delBtn.addEventListener("click", () => deleteTask(task.id));
-
-          item.append(leftSide, delBtn);
-          taskList.appendChild(item);
-        });
-      }
-
-      taskForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        addTask();
-      });
-
-      notifyBtn.addEventListener("click", () => {
-        if ("Notification" in window) {
-          Notification.requestPermission().then(updateNotifyBtn);
-        }
-      });
-
-      closeBannerBtn.addEventListener("click", () => {
-        alertBanner.style.display = "none";
-      });
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentFilter = btn.dataset.filter;
-          filterButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          render();
-        });
-      });
-
-      setInterval(() => {
-        const now = new Date();
-        let changed = false;
-
-        tasks.forEach((t) => {
-          if (!t.completed && t.reminder && !t.notified && new Date(t.reminder) <= now) {
-            t.notified = true;
-            changed = true;
-            playChime();
-            alertText.textContent = Reminder: ${t.text};
-            alertBanner.style.display = "flex";
-
-            if ("Notification" in window && Notification.permission === "granted") {
-              new Notification("Daylist Reminder", { body: t.text });
-            }
-          }
-        });
-
-        if (changed) saveTasks();
-      }, 10000);
-
-      updateNotifyBtn();
-      render();
+    document.getElementById("dateText").textContent = new Date().toLocaleDateString("en-GB", {
+      weekday: "long", day: "numeric", month: "long"
     });
+
+    function setBg(isBlack) {
+      document.body.classList.toggle("black-bg", isBlack);
+      bgBtn.textContent = isBlack ? "White BG" : "Black BG";
+      writeStore("daylist_bg_v3", isBlack ? "black" : "white");
+    }
+
+    setBg(readStore("daylist_bg_v3") === "black");
+
+    bgBtn.addEventListener("click", () => {
+      setBg(!document.body.classList.contains("black-bg"));
+    });
+
+    function refreshAlertBtn() {
+      if ("Notification" in window && Notification.permission === "granted") {
+        alertBtn.textContent = "Alerts On ✓";
+      } else if ("Notification" in window && Notification.permission === "denied") {
+        alertBtn.textContent = "Alerts Blocked";
+      }
+    }
+    refreshAlertBtn();
+
+    alertBtn.addEventListener("click", () => {
+      if (!("Notification" in window)) {
+        bannerMsg.textContent = "Notifications are not supported in this browser.";
+        banner.style.display = "flex";
+        return;
+      }
+      Notification.requestPermission().then((perm) => {
+        refreshAlertBtn();
+        if (perm === "granted") {
+          new Notification("Daylist", { body: "Task reminders are enabled." });
+        }
+      });
+    });
+
+    document.getElementById("closeBanner").addEventListener("click", () => {
+      banner.style.display = "none";
+    });
+
+    function saveAndRender() {
+      writeStore("daylist_items_v3", JSON.stringify(tasks));
+      render();
+    }
+
+    function render() {
+      const now = new Date();
+      const left = tasks.filter((t) => !t.done).length;
+      const doneCount = tasks.filter((t) => t.done).length;
+      countText.textContent = ${left} tasks left · ${doneCount} done;
+
+      const visible = tasks.filter((t) => {
+        if (filterMode === "active") return !t.done;
+        if (filterMode === "done") return t.done;
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      visible.forEach((t) => {
+        const card = document.createElement("div");
+        const isDue = !t.done && t.reminder && new Date(t.reminder) <= now;
+        card.className = item${t.done ? " done" : ""}${isDue ? " due" : ""};
+
+        const left = document.createElement("div");
+        left.className = "left";
+
+        const check = document.createElement("button");
+        check.type = "button";
+        check.className = "check";
+        check.textContent = t.done ? "✓" : "";
+        check.addEventListener("click", () => {
+          t.done = !t.done;
+          saveAndRender();
+        });
+
+        const wrap = document.createElement("div");
+        wrap.className = "text-wrap";
+
+        const title = document.createElement("span");
+        title.className = "title";
+        title.textContent = t.text;
+        wrap.appendChild(title);
+
+        if (t.reminder) {
+          const d = new Date(t.reminder);
+          if (!isNaN(d.getTime())) {
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "⏰ " + d.toLocaleString([], {
+              month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+            });
+            wrap.appendChild(badge);
+          }
+        }
+
+        left.appendChild(check);
+        left.appendChild(wrap);
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "del";
+        del.textContent = "✕";
+        del.addEventListener("click", () => {
+          tasks = tasks.filter((item) => item.id !== t.id);
+          saveAndRender();
+        });
+
+        card.appendChild(left);
+        card.appendChild(del);
+        listEl.appendChild(card);
+      });
+    }
+
+    taskForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = taskInput.value.trim();
+      if (!val) return;
+      tasks.unshift({
+        id: Date.now(),
+        text: val,
+        done: false,
+        reminder: reminderInput.value || "",
+        notified: false
+      });
+      taskInput.value = "";
+      reminderInput.value = "";
+      saveAndRender();
+    });
+
+    document.querySelectorAll(".fbtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterMode = btn.dataset.f;
+        document.querySelectorAll(".fbtn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    setInterval(() => {
+      const now = new Date();
+      let changed = false;
+      tasks.forEach((t) => {
+        if (!t.done && t.reminder && !t.notified && new Date(t.reminder) <= now) {
+          t.notified = true;
+          changed = true;
+          bannerMsg.textContent = Reminder: ${t.text};
+          banner.style.display = "flex";
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Daylist Reminder", { body: t.text });
+          }
+        }
+      });
+      if (changed) saveAndRender();
+    }, 10000);
+
+    render();
   </script>
 </body>
 </html>
